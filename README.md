@@ -175,4 +175,6 @@ is switched off on both platforms so the tap is handled once, by the plugin.
   unit you enter.
 * Service reminders, tyre-pressure nudges after a thirsty tank.
 
+[Privacy Policy](PRIVACY.md) · [Terms of Use](TERMS.md)
+
 Fonts: Space Grotesk and Inter, SIL Open Font License (`assets/fonts/`).

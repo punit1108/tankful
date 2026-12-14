@@ -93,6 +93,15 @@ your data). Then go to **Settings → Backup & sync → Sign in with Google**.
 
 ## 6. Stop the weekly re-sign-in (publish the consent screen)
 
+Branding page links for Tankful (the repository must be **public** for Google
+and users to open them):
+
+* Application home page: `https://github.com/punit1108/tankful`
+* Privacy policy: `https://github.com/punit1108/tankful/blob/main/PRIVACY.md`
+* Terms of service: `https://github.com/punit1108/tankful/blob/main/TERMS.md`
+* Authorized domain: `github.com`
+
+
 While the project is in **Testing**, Google asks you to sign in again every 7
 days and only listed test users can sign in. To end that: **Google Auth
 Platform → Audience → Publish app**. Because Tankful only uses a
