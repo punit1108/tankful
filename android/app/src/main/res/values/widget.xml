@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Tankful mileage</string>
+    <string name="widget_description">Your latest mileage at a glance. Tap to log a fill-up.</string>
+    <string name="widget_label">MILEAGE</string>
+    <string name="widget_log_fuel">⛽  Log fuel</string>
+    <dimen name="widget_radius">24dp</dimen>
+</resources>

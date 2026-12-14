@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 270° track starting bottom-left; the ProgressBar's level sets the sweep. -->
+<rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromDegrees="135"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:toDegrees="135">
+    <shape
+        android:innerRadiusRatio="2.45"
+        android:shape="ring"
+        android:thicknessRatio="13"
+        android:useLevel="true">
+        <solid android:color="#232935" />
+    </shape>
+</rotate>
