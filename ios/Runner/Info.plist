@@ -73,10 +73,9 @@
 	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
-	<!-- Google sample AdMob app id so the SDK can start before a real app
-	     exists. Replace for production. See docs/FIREBASE_SETUP.md. -->
+	<!-- Tankful iOS AdMob app id. Must match TANKFUL_ADMOB_APP_ID_IOS. -->
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-5532620577740338~3024487577</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
 	<key>UISupportedInterfaceOrientations</key>

@@ -164,8 +164,21 @@ The Dart app id and the manifest / plist app id are separate. A real unit id wit
 - Release-only: Crashlytics test crash; Analytics events in DebugView.
 - iOS `SKAdNetworkItems` and App Tracking Transparency for full AdMob fill (test ads work without them).
 
-Build with Google client ids:
+Build with Google client ids + AdMob unit ids:
 
 ```sh
-flutter run --dart-define-from-file=google_config.json
+flutter run \
+  --dart-define-from-file=google_config.json \
+  --dart-define-from-file=ads_config.json
 ```
+
+Tankful AdMob ids (also in `ads_config.json`):
+
+| Slot | ID |
+|---|---|
+| Android app | `ca-app-pub-5532620577740338~4326135962` |
+| Android rewarded | `ca-app-pub-5532620577740338/7702099187` |
+| Android banner | `ca-app-pub-5532620577740338/3802382624` |
+| iOS app | `ca-app-pub-5532620577740338~3024487577` |
+| iOS rewarded | `ca-app-pub-5532620577740338/2776929779` |
+| iOS banner | `ca-app-pub-5532620577740338/9150766437` |

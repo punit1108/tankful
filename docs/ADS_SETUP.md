@@ -22,7 +22,7 @@ Kill switch without Firebase: construct a `StaticAdsRemoteConfig` and call `setP
 
 ## IDs
 
-Unit ids are `--dart-define` values (`TANKFUL_ADMOB_APP_ID_ANDROID`, `TANKFUL_ADMOB_APP_ID_IOS`, `TANKFUL_ADMOB_REWARDED_*`, `TANKFUL_ADMOB_BANNER_*`). Do not commit production ids. Google's sample ids are documented in [`FIREBASE_SETUP.md`](FIREBASE_SETUP.md) and are not hardcoded as the release Dart defaults.
+Unit ids are `--dart-define` values (`TANKFUL_ADMOB_APP_ID_ANDROID`, `TANKFUL_ADMOB_APP_ID_IOS`, `TANKFUL_ADMOB_REWARDED_*`, `TANKFUL_ADMOB_BANNER_*`), usually via `--dart-define-from-file=ads_config.json` (see `ads_config.example.json`). Like OAuth client ids, AdMob unit ids ship inside the app binary. Google's sample ids remain available for debug-only fallback when defines are empty — see [`FIREBASE_SETUP.md`](FIREBASE_SETUP.md).
 
 The native app id is separate from the Dart defines, because the Mobile Ads SDK reads it before Dart runs:
 

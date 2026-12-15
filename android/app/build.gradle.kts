@@ -14,15 +14,13 @@ plugins {
 // Copy it to android/app/signing/ to build APKs that update the installed app.
 val devKeystore = file("signing/tankful-dev.keystore")
 
-// Google's sample AdMob app id. The Mobile Ads SDK crashes on launch when
-// APPLICATION_ID is missing, including builds that still use the fake gateway.
-// This is not a production id. Override with -PTANKFUL_ADMOB_APP_ID=ca-app-pub-…~…
-// before a store build. See docs/FIREBASE_SETUP.md.
-val sampleAdMobAppId = "ca-app-pub-3940256099942544~3347511713"
+// Tankful Android AdMob app id (pub-5532620577740338). Override with
+// -PTANKFUL_ADMOB_APP_ID=… if needed. See docs/FIREBASE_SETUP.md / ads_config.json.
+val defaultAdMobAppId = "ca-app-pub-5532620577740338~4326135962"
 val configuredAdMobAppId = (findProperty("TANKFUL_ADMOB_APP_ID") as String?)
     ?.trim()
     .orEmpty()
-val adMobAppId = configuredAdMobAppId.ifEmpty { sampleAdMobAppId }
+val adMobAppId = configuredAdMobAppId.ifEmpty { defaultAdMobAppId }
 
 val uploadKey = Properties().apply {
     val f = rootProject.file("key.properties")
