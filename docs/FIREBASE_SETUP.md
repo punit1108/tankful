@@ -72,25 +72,33 @@ static bool get isConfigured => true;
 
 Do **not** commit `google-services.json` or `GoogleService-Info.plist`. After the Android file exists, apply the Google services plugin in `android/settings.gradle.kts` and `android/app/build.gradle.kts` (FlutterFire's Android steps). Leave the plugin off until the json is present — applying it without the file fails the Android build.
 
-### Dart-defines instead of a generated options file
+### Dart-defines for Firebase client API keys
 
-`lib/firebase_options.dart` reads these. Any empty required value makes `tryFromEnvironment()` return null (CI without secrets).
+GitHub secret scanning flags Firebase **client** API keys in git. They are not
+server secrets (they ship inside every app binary and are restricted by package
+/ bundle), but we still keep them out of the repo.
+
+Copy `firebase_config.example.json` → `firebase_config.json` (gitignored) and
+fill the keys from the downloaded `google-services.json` /
+`GoogleService-Info.plist`.
 
 | Define | Required |
 |---|---|
-| `TANKFUL_FIREBASE_API_KEY` | yes |
-| `TANKFUL_FIREBASE_APP_ID` | yes |
-| `TANKFUL_FIREBASE_MESSAGING_SENDER_ID` | yes |
-| `TANKFUL_FIREBASE_PROJECT_ID` | yes |
-| `TANKFUL_FIREBASE_AUTH_DOMAIN` | no |
-| `TANKFUL_FIREBASE_STORAGE_BUCKET` | no |
-| `TANKFUL_FIREBASE_IOS_BUNDLE_ID` | no |
+| `TANKFUL_FIREBASE_API_KEY_ANDROID` | yes (device Android) |
+| `TANKFUL_FIREBASE_API_KEY_IOS` | yes (device iOS) |
+| `TANKFUL_FIREBASE_API_KEY` | optional fallback for either platform |
+| `TANKFUL_FIREBASE_APP_ID` + `TANKFUL_FIREBASE_MESSAGING_SENDER_ID` + `TANKFUL_FIREBASE_PROJECT_ID` | only for full `tryFromEnvironment()` override |
 
 ```sh
-flutter run --dart-define-from-file=firebase_config.json
+flutter run \
+  --dart-define-from-file=firebase_config.json \
+  --dart-define-from-file=google_config.json \
+  --dart-define-from-file=ads_config.json
 ```
 
-`firebase_config.json` is local. Do not commit it.
+If GitHub already alerted on an old commit, remove the keys from `HEAD` (done),
+**rotate** the keys in Google Cloud → APIs & Credentials if the repo is public,
+then dismiss/resolve the alert.
 
 ## 4. Remote Config keys
 
@@ -164,10 +172,11 @@ The Dart app id and the manifest / plist app id are separate. A real unit id wit
 - Release-only: Crashlytics test crash; Analytics events in DebugView.
 - iOS `SKAdNetworkItems` and App Tracking Transparency for full AdMob fill (test ads work without them).
 
-Build with Google client ids + AdMob unit ids:
+Build with Firebase API keys + Google client ids + AdMob unit ids:
 
 ```sh
 flutter run \
+  --dart-define-from-file=firebase_config.json \
   --dart-define-from-file=google_config.json \
   --dart-define-from-file=ads_config.json
 ```
