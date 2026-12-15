@@ -10,8 +10,22 @@ RewardedAdLoader createRewardedAdLoader() => MobileAdsRewardedLoader();
 
 class MobileAdsRewardedLoader implements RewardedAdLoader {
   @override
-  Future<void> initialize() {
-    return MobileAds.instance.initialize();
+  Future<void> initialize() async {
+    // Optional comma-separated hashed device ids from AdMob / logcat, e.g.
+    // --dart-define=TANKFUL_ADMOB_TEST_DEVICE_IDS=ABCD,EFGH
+    // Android emulators are always treated as test devices.
+    const fromEnv = String.fromEnvironment('TANKFUL_ADMOB_TEST_DEVICE_IDS');
+    final testDevices = <String>{
+      'EMULATOR',
+      ...fromEnv
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty),
+    };
+    await MobileAds.instance.updateRequestConfiguration(
+      RequestConfiguration(testDeviceIds: testDevices.toList()),
+    );
+    await MobileAds.instance.initialize();
   }
 
   @override

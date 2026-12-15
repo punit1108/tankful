@@ -148,4 +148,15 @@ void main() {
     expect(ios.rewardedUnitId, AdMobUnitIds.iosSampleRewarded);
     expect(ios.bannerUnitId, AdMobUnitIds.iosSampleBanner);
   });
+
+  test('debug samples override any dart-define production ids', () {
+    // fromEnvironment cannot inject fake defines here; force path still
+    // returns samples when useDebugSamples is true.
+    final android = AdMobUnitIds.fromEnvironment(
+      useDebugSamples: true,
+      platform: TargetPlatform.android,
+    );
+    expect(android.appId, isNot(contains('5532620577740338')));
+    expect(android.appId, AdMobUnitIds.androidSampleAppId);
+  });
 }

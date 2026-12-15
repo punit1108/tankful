@@ -182,3 +182,16 @@ Tankful AdMob ids (also in `ads_config.json`):
 | iOS app | `ca-app-pub-5532620577740338~3024487577` |
 | iOS rewarded | `ca-app-pub-5532620577740338/2776929779` |
 | iOS banner | `ca-app-pub-5532620577740338/9150766437` |
+
+**Debug builds** always use Google's sample ad units (even if `ads_config.json` is present) so dogfooding cannot create invalid traffic. Release/profile use the real ids. Optional hashed test devices: `--dart-define=TANKFUL_ADMOB_TEST_DEVICE_IDS=…` (from AdMob → Settings → Test devices, or the SDK log line).
+
+### Link AdMob ↔ Firebase (console only — no API)
+
+For **each** Tankful app in [AdMob Apps](https://admob.google.com/v2/apps):
+
+1. Open the app → **App settings** (gear)
+2. Turn on **User metrics** → Save
+3. **Firebase integration** / **Link to Firebase** → project **`tankful-app-pal`**
+4. Pick the matching Firebase app (`com.techknights.tankful` Android or iOS) → Link
+
+Docs: https://support.google.com/admob/answer/6383165

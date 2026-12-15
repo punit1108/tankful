@@ -67,12 +67,12 @@ class AdMobUnitIds {
     var appId = ios ? appIdIosEnv : appIdAndroidEnv;
     var rewarded = ios ? rewardedIosEnv : rewardedAndroidEnv;
     var banner = ios ? bannerIosEnv : bannerAndroidEnv;
+    // Debug composition always uses Google's sample inventory so dogfooding
+    // with ads_config.json cannot generate invalid live-ad traffic.
     if (useDebugSamples) {
-      if (appId.isEmpty) appId = ios ? iosSampleAppId : androidSampleAppId;
-      if (rewarded.isEmpty) {
-        rewarded = ios ? iosSampleRewarded : androidSampleRewarded;
-      }
-      if (banner.isEmpty) banner = ios ? iosSampleBanner : androidSampleBanner;
+      appId = ios ? iosSampleAppId : androidSampleAppId;
+      rewarded = ios ? iosSampleRewarded : androidSampleRewarded;
+      banner = ios ? iosSampleBanner : androidSampleBanner;
     }
     return AdMobUnitIds(
       appId: appId,
