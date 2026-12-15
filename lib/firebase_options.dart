@@ -39,7 +39,7 @@ class DefaultFirebaseOptions {
       ),
       iosBundleId: String.fromEnvironment(
         'TANKFUL_FIREBASE_IOS_BUNDLE_ID',
-        defaultValue: 'com.example.tankful',
+        defaultValue: 'com.techknights.tankful',
       ),
     );
   }
@@ -80,7 +80,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDpRYCsIyHZ_W_2yfG8q1NbC8H7XpNb4cM',
-    appId: '1:267139862635:android:84259f1e3807f70585212e',
+    appId: '1:267139862635:android:d782f04416867f5585212e',
     messagingSenderId: '267139862635',
     projectId: 'tankful-app-pal',
     storageBucket: 'tankful-app-pal.firebasestorage.app',
@@ -88,10 +88,10 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDNDnHOCZLHkGlYNc62-oM8uetyPJ1i4RM',
-    appId: '1:267139862635:ios:e9b90d628f40ea9e85212e',
+    appId: '1:267139862635:ios:75e068b2b5398f3885212e',
     messagingSenderId: '267139862635',
     projectId: 'tankful-app-pal',
     storageBucket: 'tankful-app-pal.firebasestorage.app',
-    iosBundleId: 'com.example.tankful',
+    iosBundleId: 'com.techknights.tankful',
   );
 }

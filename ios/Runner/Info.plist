@@ -20,7 +20,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.example.tankful</string>
+			<string>com.techknights.tankful</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>tankful</string>
@@ -32,7 +32,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.267139862635-bcojc0vvll6df7vnrshtsdpk14s09289</string>
+				<string>com.googleusercontent.apps.267139862635-h57s1k27lsvk6fpo4pudls8r3917e4qj</string>
 			</array>
 		</dict>
 	</array>

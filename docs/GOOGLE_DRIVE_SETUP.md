@@ -40,9 +40,9 @@ On the **Clients** page, click **Create client** for each of these:
 
 | Application type | Settings | You need |
 |---|---|---|
-| **Android** | Package name `com.example.tankful`. SHA-1 fingerprint below | nothing to copy |
+| **Android** | Package name `com.techknights.tankful`. SHA-1 fingerprint below | nothing to copy |
 | **Web application** | Name `Tankful Android sign-in`. No URLs needed | its **Client ID** |
-| **iOS** (only for iPhone) | Bundle ID `com.example.tankful` | its **Client ID** and **iOS URL scheme** |
+| **iOS** (only for iPhone) | Bundle ID `com.techknights.tankful` | its **Client ID** and **iOS URL scheme** |
 
 Prefer the Firebase project `tankful-app-pal` (see `docs/FIREBASE_SETUP.md`):
 enable Google Auth there and download `google-services.json` /

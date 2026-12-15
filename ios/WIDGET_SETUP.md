@@ -16,8 +16,8 @@ The project uses placeholder IDs. Replace them everywhere before you start:
 
 | Placeholder | Example replacement | Where |
 |---|---|---|
-| `com.example.tankful` | `com.yourname.tankful` | Xcode bundle IDs, `android/app/build.gradle.kts` (`applicationId`) |
-| `group.com.example.tankful` | `group.com.yourname.tankful` | `lib/services/widget_sync.dart`, `ios/widget_template/MileageWidget.swift`, `ios/widget_template/MileageWidget.entitlements` |
+| `com.techknights.tankful` | `com.yourname.tankful` | Xcode bundle IDs, `android/app/build.gradle.kts` (`applicationId`) |
+| `group.com.techknights.tankful` | `group.com.yourname.tankful` | `lib/services/widget_sync.dart`, `ios/widget_template/MileageWidget.swift`, `ios/widget_template/MileageWidget.entitlements` |
 
 ## 2. Create the widget target
 

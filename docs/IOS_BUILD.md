@@ -24,7 +24,7 @@ open ios/Runner.xcworkspace
 
 In Xcode, select the **Runner** target → *Signing & Capabilities*:
 * **Team:** your team.
-* **Bundle Identifier:** keep `com.example.tankful` if you can (see
+* **Bundle Identifier:** keep `com.techknights.tankful` if you can (see
   "Changing IDs" below).
 
 Then, with the iPhone plugged in (Developer Mode on):
@@ -45,7 +45,7 @@ Settings says backup isn't set up.
 Follow [`ios/WIDGET_SETUP.md`](../ios/WIDGET_SETUP.md). In short:
 * add a Widget Extension target named **MileageWidget**
 * copy in `ios/widget_template/MileageWidget.swift`
-* turn on App Groups `group.com.example.tankful` on **both** targets
+* turn on App Groups `group.com.techknights.tankful` on **both** targets
 * move "Embed Foundation Extensions" above "Thin Binary"
 
 ## 3. Check these work
@@ -70,7 +70,7 @@ Follow [`ios/WIDGET_SETUP.md`](../ios/WIDGET_SETUP.md). In short:
 
 ## Changing IDs
 
-Already set up for **`com.example.tankful`**:
+Already set up for **`com.techknights.tankful`**:
 * the Google **iOS client ID** in `google_config.json`
 * its URL scheme in `ios/Runner/Info.plist` (`com.googleusercontent.apps.267139862635-…` from tankful-app-pal)
 

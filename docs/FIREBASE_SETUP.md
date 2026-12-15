@@ -12,8 +12,8 @@ Drive backup uses `FirebaseGoogleBackupAuth` when Firebase starts, and falls bac
 |---|---|
 | **Project ID** | `tankful-app-pal` |
 | **Display name** | Tankful |
-| **Android package** | `com.example.tankful` |
-| **iOS bundle** | `com.example.tankful` |
+| **Android package** | `com.techknights.tankful` |
+| **iOS bundle** | `com.techknights.tankful` |
 | **SHA-1 (dev keystore)** | already registered |
 
 Old Google OAuth client ids (`633354503777-…`) were **removed** from `google_config.json` and `Info.plist`. Do not reuse them.
@@ -26,9 +26,9 @@ Google provider is enabled. Client ids come from the downloaded SDK configs — 
 Refresh the native files:
 
 ```sh
-firebase apps:sdkconfig ANDROID 1:267139862635:android:84259f1e3807f70585212e \
+firebase apps:sdkconfig ANDROID 1:267139862635:android:d782f04416867f5585212e \
   --project tankful-app-pal -o android/app/google-services.json
-firebase apps:sdkconfig IOS 1:267139862635:ios:e9b90d628f40ea9e85212e \
+firebase apps:sdkconfig IOS 1:267139862635:ios:75e068b2b5398f3885212e \
   --project tankful-app-pal -o ios/Runner/GoogleService-Info.plist
 ```
 
@@ -44,8 +44,8 @@ From the downloaded configs (also written into `google_config.json`):
 Current values (tankful-app-pal):
 
 * Web: `267139862635-n2isbvukebqg342avf2jp6jndej4uatr.apps.googleusercontent.com`
-* iOS: `267139862635-bcojc0vvll6df7vnrshtsdpk14s09289.apps.googleusercontent.com`
-* Reversed: `com.googleusercontent.apps.267139862635-bcojc0vvll6df7vnrshtsdpk14s09289`
+* iOS: `267139862635-h57s1k27lsvk6fpo4pudls8r3917e4qj.apps.googleusercontent.com`
+* Reversed: `com.googleusercontent.apps.267139862635-h57s1k27lsvk6fpo4pudls8r3917e4qj`
 
 ## 3. Where the client files go
 
