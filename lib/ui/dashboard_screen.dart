@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/ads/entities/ads_entities.dart';
 import '../logic/format.dart';
 import '../logic/insights.dart';
 import '../logic/mileage.dart';
 import '../models/settings.dart';
+import '../presentation/ads/banner_ad_slot.dart';
 import '../state/app_scope.dart';
 import 'fill_up_tile.dart';
 import '../sync/backup_scope.dart';
@@ -81,6 +83,8 @@ class DashboardScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                const SizedBox(height: 16),
+                const BannerAdSlot(placement: AdsBannerPlacement.dashboard),
               ],
             ),
           ),
@@ -533,6 +537,8 @@ class _EmptyDashboard extends StatelessWidget {
               contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
             ),
           ),
+          const SizedBox(height: 16),
+          const BannerAdSlot(placement: AdsBannerPlacement.dashboard),
         ],
       ),
     );

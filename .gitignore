@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firebase console files. See docs/FIREBASE_SETUP.md.
+# lib/firebase_options.dart stays committed as an unconfigured stub.
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
+firebase_config.json

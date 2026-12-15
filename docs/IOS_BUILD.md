@@ -72,7 +72,7 @@ Follow [`ios/WIDGET_SETUP.md`](../ios/WIDGET_SETUP.md). In short:
 
 Already set up for **`com.example.tankful`**:
 * the Google **iOS client ID** in `google_config.json`
-* its URL scheme in `ios/Runner/Info.plist` (`com.googleusercontent.apps.633354503777-ibv2…`)
+* its URL scheme in `ios/Runner/Info.plist` (`com.googleusercontent.apps.267139862635-…` from tankful-app-pal)
 
 If you must use another bundle ID (for example, `com.example.*` is refused for
 TestFlight):

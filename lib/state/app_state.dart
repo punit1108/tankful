@@ -39,6 +39,10 @@ class AppState extends ChangeNotifier {
   /// copy), so the backup service can schedule an upload.
   VoidCallback? onLocalChange;
 
+  /// Called after a successful insert of a fill-up that did not previously exist.
+  /// Edits of an id already in the log do not call this.
+  Future<void> Function()? onNewFillUpCreated;
+
   AppSettings _settings;
   List<Vehicle> _vehicles = const [];
   List<FillUp> _fillUps = const [];
@@ -83,7 +87,13 @@ class AppState extends ChangeNotifier {
   FillUp? byId(String id) => _fillUps.where((f) => f.id == id).firstOrNull;
 
   /// Saves a fill-up. A fill-up without a known vehicle goes to the active one.
+  ///
+  /// [isNew] is captured before the list changes. Only a brand-new id notifies
+  /// [onNewFillUpCreated], and only after the log has been committed. A
+  /// tombstone means this id was deleted and is being restored, so undo does
+  /// not consume another unlock.
   Future<void> upsert(FillUp fillUp) async {
+    final isNew = byId(fillUp.id) == null && !_tombstones.containsKey(fillUp.id);
     final f = (vehicleById(fillUp.vehicleId) == null
             ? fillUp.copyWith(vehicleId: activeVehicle.id)
             : fillUp)
@@ -91,6 +101,7 @@ class AppState extends ChangeNotifier {
     _fillUps = [..._fillUps.where((x) => x.id != f.id), f];
     _tombstones.remove(f.id);
     await _commit();
+    if (isNew) await onNewFillUpCreated?.call();
   }
 
   /// Removes a fill-up and returns it so the UI can offer "Undo".

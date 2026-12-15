@@ -1,12 +1,12 @@
 # Tankful Privacy Policy
 
-**Effective date:** December 14, 2026
+**Effective date:** December 16, 2026
 
 Tankful is a fuel-mileage tracker for Android and iOS, made by an independent
 developer ([punit1108](https://github.com/punit1108) on GitHub). This policy
 explains what the app stores, where, and how you stay in control. In short:
-**your data stays on your phone, and, only if you turn on backup, in your own
-Google Drive. The developer never receives it.**
+**your fill-up log stays on your phone, and, only if you turn on backup, in your
+own Google Drive. The developer never receives your fuel log.**
 
 ## What Tankful stores
 
@@ -23,9 +23,9 @@ If you turn on Google Drive backup, also:
 * **The email address of the Google account you connect.** It is shown in
   Settings and kept on your phone so the app can reconnect to the same account.
 
-Tankful does **not** collect your location, contacts, photos, device
-identifiers or usage analytics. It has no ads, no tracking and no analytics or
-crash-reporting services.
+Tankful does **not** collect your location, contacts, photos, or the contents of
+your fill-up log for analytics. Optional services (below) may use standard
+mobile advertising / crash identifiers when those features are on.
 
 ## Where your data is kept
 
@@ -42,7 +42,30 @@ crash-reporting services.
   and hands it to your phone's share menu. Where it goes from there (email,
   Files, Drive…) is up to you.
 
-The developer operates no servers and has no access to your data.
+The developer does not operate a Tankful backend that stores your fuel log.
+
+## Firebase Authentication, Analytics, Crashlytics, and AdMob
+
+Tankful uses Google Firebase (project `tankful-app-pal`) and Google AdMob:
+
+* **Firebase Authentication (Google sign-in)** — when you connect Drive backup,
+  Google verifies your account. Firebase stores that you signed in; your fuel
+  log still does not leave your phone / Drive appdata folder.
+* **Firebase Analytics** — high-level product events only (for example: a
+  rewarded ad was earned or dismissed, the unlock gate was shown, backup
+  sign-in succeeded or was canceled). Events include platform / outcome style
+  fields only. They **never** include odometer readings, fuel volumes, notes,
+  prices, or your email.
+* **Firebase Crashlytics** — crash and error reports in release builds so bugs
+  can be fixed. No fill-up fields are attached as custom keys.
+* **Google AdMob** — rewarded video unlocks and banner ads on Dashboard and
+  History when ads are enabled. AdMob may use advertising identifiers as
+  described in Google’s ads policies. You can limit ad personalization in your
+  device settings.
+
+These services are provided by Google. See the
+[Google Privacy Policy](https://policies.google.com/privacy) and
+[Google Ads policies](https://policies.google.com/technologies/ads).
 
 ## Google user data
 

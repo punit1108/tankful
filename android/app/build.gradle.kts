@@ -2,6 +2,10 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
+    // START: FlutterFire Configuration
+    id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
+    // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -9,6 +13,16 @@ plugins {
 // The development signing key is kept out of git (see android/.gitignore).
 // Copy it to android/app/signing/ to build APKs that update the installed app.
 val devKeystore = file("signing/tankful-dev.keystore")
+
+// Google's sample AdMob app id. The Mobile Ads SDK crashes on launch when
+// APPLICATION_ID is missing, including builds that still use the fake gateway.
+// This is not a production id. Override with -PTANKFUL_ADMOB_APP_ID=ca-app-pub-…~…
+// before a store build. See docs/FIREBASE_SETUP.md.
+val sampleAdMobAppId = "ca-app-pub-3940256099942544~3347511713"
+val configuredAdMobAppId = (findProperty("TANKFUL_ADMOB_APP_ID") as String?)
+    ?.trim()
+    .orEmpty()
+val adMobAppId = configuredAdMobAppId.ifEmpty { sampleAdMobAppId }
 
 val uploadKey = Properties().apply {
     val f = rootProject.file("key.properties")
@@ -38,6 +52,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["adMobAppId"] = adMobAppId
     }
 
     signingConfigs {

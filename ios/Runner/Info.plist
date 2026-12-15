@@ -27,12 +27,12 @@
 			</array>
 		</dict>
 		<dict>
-			<!-- Google Sign-In: the iOS client's reversed client ID. -->
+			<!-- Google Sign-In: reversed iOS OAuth client ID from tankful-app-pal. -->
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.633354503777-ibv2iq1n6aktbrptqmv8usa49kr5b4de</string>
+				<string>com.googleusercontent.apps.267139862635-bcojc0vvll6df7vnrshtsdpk14s09289</string>
 			</array>
 		</dict>
 	</array>
@@ -73,6 +73,10 @@
 	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
+	<!-- Google sample AdMob app id so the SDK can start before a real app
+	     exists. Replace for production. See docs/FIREBASE_SETUP.md. -->
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-3940256099942544~1458002511</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
 	<key>UISupportedInterfaceOrientations</key>

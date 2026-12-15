@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../presentation/ads/refuel_gate.dart';
 import '../state/app_scope.dart';
 import 'dashboard_screen.dart';
 import 'history_screen.dart';
-import 'refuel_screen.dart';
 import 'settings_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -18,7 +18,9 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   late int _tab = widget.initialTab;
 
-  void _logFuel() => Navigator.of(context).pushNamed(RefuelScreen.route);
+  void _logFuel() {
+    RefuelGate.start(context);
+  }
 
   @override
   Widget build(BuildContext context) {
