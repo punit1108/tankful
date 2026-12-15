@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:http/http.dart' as http;
 
+import '../data/firebase/tankful_telemetry.dart';
 import '../services/fuel_store.dart';
 import '../state/app_state.dart';
 import 'backup_auth.dart';
@@ -108,12 +109,17 @@ class BackupService extends ChangeNotifier {
   /// the first sync merges the Drive copy into the empty phone.
   Future<bool> connect() async {
     _set(BackupStatus.signingIn);
+    final platform = defaultTargetPlatform.name;
     try {
       _email = await auth.signIn();
     } on BackupAuthException catch (e) {
+      if (e.canceled) {
+        unawaited(TankfulTelemetry.backupSignInCanceled(platform: platform));
+      }
       _set(_enabled ? BackupStatus.needsSignIn : BackupStatus.off, e.canceled ? null : e.message);
       return false;
     }
+    unawaited(TankfulTelemetry.backupSignInSuccess(platform: platform));
     if (state.isDemoOnly) await state.discardDemoData();
     _enabled = true;
     if (listenToLifecycle) {

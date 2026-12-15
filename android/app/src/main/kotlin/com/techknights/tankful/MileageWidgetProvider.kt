@@ -1,4 +1,4 @@
-package com.example.tankful
+package com.techknights.tankful
 
 import android.appwidget.AppWidgetManager
 import android.content.Context

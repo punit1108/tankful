@@ -17,8 +17,8 @@ class WidgetSync {
 
   /// Must match the App Group added to both the Runner and MileageWidget
   /// targets in Xcode (see ios/WIDGET_SETUP.md).
-  static const appGroupId = 'group.com.example.tankful';
-  static const androidProvider = 'com.example.tankful.MileageWidgetProvider';
+  static const appGroupId = 'group.com.techknights.tankful';
+  static const androidProvider = 'com.techknights.tankful.MileageWidgetProvider';
   static const iOSKind = 'MileageWidget';
 
   /// The URL the widget opens. The `homeWidget` query item is how the

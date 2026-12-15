@@ -2,6 +2,10 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
+    // START: FlutterFire Configuration
+    id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
+    // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -10,13 +14,21 @@ plugins {
 // Copy it to android/app/signing/ to build APKs that update the installed app.
 val devKeystore = file("signing/tankful-dev.keystore")
 
+// Tankful Android AdMob app id (pub-5532620577740338). Override with
+// -PTANKFUL_ADMOB_APP_ID=… if needed. See docs/FIREBASE_SETUP.md / ads_config.json.
+val defaultAdMobAppId = "ca-app-pub-5532620577740338~4326135962"
+val configuredAdMobAppId = (findProperty("TANKFUL_ADMOB_APP_ID") as String?)
+    ?.trim()
+    .orEmpty()
+val adMobAppId = configuredAdMobAppId.ifEmpty { defaultAdMobAppId }
+
 val uploadKey = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
-    namespace = "com.example.tankful"
+    namespace = "com.techknights.tankful"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -27,7 +39,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.tankful"
+        applicationId = "com.techknights.tankful"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -38,6 +50,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["adMobAppId"] = adMobAppId
     }
 
     signingConfigs {

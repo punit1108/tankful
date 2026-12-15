@@ -1,8 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/ads/entities/ads_entities.dart';
 import '../logic/format.dart';
 import '../models/fill_up.dart';
+import '../presentation/ads/banner_ad_slot.dart';
 import '../state/app_scope.dart';
 import 'fill_up_tile.dart';
 import 'vehicles.dart';
@@ -73,6 +75,8 @@ class HistoryScreen extends StatelessWidget {
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
+                  const SizedBox(height: 24),
+                  const BannerAdSlot(placement: AdsBannerPlacement.history),
                 ],
               ),
             ),
@@ -105,6 +109,7 @@ class HistoryScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                 ],
+                const BannerAdSlot(placement: AdsBannerPlacement.history),
               ],
             ),
           ),

@@ -3,7 +3,7 @@ import WidgetKit
 
 // Must match WidgetSync.appGroupId in lib/services/widget_sync.dart and the
 // App Group capability on both the Runner and MileageWidget targets.
-private let appGroupId = "group.com.example.tankful"
+private let appGroupId = "group.com.techknights.tankful"
 
 // The `homeWidget` query item is how the home_widget plugin recognises taps.
 private let refuelURL = URL(string: "tankful://refuel?homeWidget")!

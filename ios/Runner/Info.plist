@@ -20,19 +20,19 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.example.tankful</string>
+			<string>com.techknights.tankful</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>tankful</string>
 			</array>
 		</dict>
 		<dict>
-			<!-- Google Sign-In: the iOS client's reversed client ID. -->
+			<!-- Google Sign-In: reversed iOS OAuth client ID from tankful-app-pal. -->
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.633354503777-ibv2iq1n6aktbrptqmv8usa49kr5b4de</string>
+				<string>com.googleusercontent.apps.267139862635-h57s1k27lsvk6fpo4pudls8r3917e4qj</string>
 			</array>
 		</dict>
 	</array>
@@ -73,6 +73,9 @@
 	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
+	<!-- Tankful iOS AdMob app id. Must match TANKFUL_ADMOB_APP_ID_IOS. -->
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-5532620577740338~3024487577</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
 	<key>UISupportedInterfaceOrientations</key>
