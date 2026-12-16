@@ -27,7 +27,7 @@ class BannerAdsScope extends InheritedWidget {
   bool updateShouldNotify(BannerAdsScope oldWidget) => port != oldWidget.port;
 }
 
-/// Inline banner for Dashboard and History.
+/// Inline banner for Dashboard (under the landing cluster) and History (header).
 ///
 /// Hidden when policy turns banners off, while a load is in flight, when the
 /// load fails, and when inventory is unavailable. A successful load keeps the

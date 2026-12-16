@@ -51,6 +51,9 @@ class DashboardScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 EntryMotion(child: _HeroCard(report: report, fmt: fmt)),
                 const SizedBox(height: 14),
+                // Keep the banner in the first viewport under the cluster.
+                const BannerAdSlot(placement: AdsBannerPlacement.dashboard),
+                const SizedBox(height: 14),
                 EntryMotion(
                   delay: const Duration(milliseconds: 90),
                   child: InsightCard(insight: insight),
@@ -83,8 +86,6 @@ class DashboardScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
-                const BannerAdSlot(placement: AdsBannerPlacement.dashboard),
               ],
             ),
           ),
@@ -487,6 +488,8 @@ class _EmptyDashboard extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 14),
+          const BannerAdSlot(placement: AdsBannerPlacement.dashboard),
           const SizedBox(height: 32),
           Text(insight.title, style: theme.textTheme.headlineMedium),
           const SizedBox(height: 8),
@@ -537,8 +540,6 @@ class _EmptyDashboard extends StatelessWidget {
               contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
             ),
           ),
-          const SizedBox(height: 16),
-          const BannerAdSlot(placement: AdsBannerPlacement.dashboard),
         ],
       ),
     );
