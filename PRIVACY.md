@@ -88,16 +88,16 @@ Google may process the data below under the
 * **Firebase Remote Config** — Tankful downloads ad settings, such as whether
   ads are on and how many free logs are allowed. This does not include your
   fill-up log.
-* **Firebase Analytics** — in release builds, Tankful sends a small set of
-  product events, such as whether a rewarded ad was earned or dismissed,
-  whether the unlock screen was shown, and whether backup sign-in succeeded or
-  was canceled. Event details are limited to platform and outcome. They do not
-  include odometer readings, fuel amounts, notes, prices, or your email.
-  Google Analytics may also receive standard app and device information, such
-  as an app instance identifier, device model, and operating system.
-* **Firebase Crashlytics** — in release builds, crash and error reports help
-  fix bugs. Reports can include device and app state at the time of the crash.
-  Tankful does not attach fill-up fields to those reports.
+* **Firebase Analytics** — Tankful sends a small set of product events, such
+  as whether a rewarded ad was earned or dismissed, whether the unlock screen
+  was shown, and whether backup sign-in succeeded or was canceled. Event
+  details are limited to platform and outcome. They do not include odometer
+  readings, fuel amounts, notes, prices, or your email. Google Analytics may
+  also receive standard app and device information, such as an app instance
+  identifier, device model, and operating system.
+* **Firebase Crashlytics** — crash and error reports help fix bugs. Reports
+  can include device and app state at the time of the crash. Tankful does not
+  attach fill-up fields to those reports.
 * **Google AdMob** — when ads are enabled, Tankful shows banner ads on
   Dashboard and History, and a rewarded ad when you need more fill-up logs.
   The Google Mobile Ads SDK automatically collects and shares the device's IP
