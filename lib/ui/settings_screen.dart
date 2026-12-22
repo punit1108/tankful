@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../models/settings.dart';
 import '../models/units.dart';
@@ -277,22 +279,24 @@ class SettingsScreen extends StatelessWidget {
                   subtitle: const Text('Merges it in. Nothing already here is lost.'),
                   onTap: () => importBackupFile(context),
                 ),
-                const Divider(indent: 72),
-                ListTile(
-                  leading: const Icon(Icons.auto_awesome_rounded),
-                  title: const Text('Load demo data'),
-                  subtitle: Text(backupOn
-                      ? 'Turn off Drive backup first, so demo data stays out of it.'
-                      : 'A car and a bike with six months of fill-ups. Replaces your data.'),
-                  enabled: !backupOn,
-                  onTap: () async {
-                    if (state.report.hasFillUps &&
-                        !await _confirm(context, 'Replace your log with demo data?')) {
-                      return;
-                    }
-                    await state.loadDemoData();
-                  },
-                ),
+                if (kDebugMode) ...[
+                  const Divider(indent: 72),
+                  ListTile(
+                    leading: const Icon(Icons.auto_awesome_rounded),
+                    title: const Text('Load demo data'),
+                    subtitle: Text(backupOn
+                        ? 'Turn off Drive backup first, so demo data stays out of it.'
+                        : 'A car and a bike with six months of fill-ups. Replaces your data.'),
+                    enabled: !backupOn,
+                    onTap: () async {
+                      if (state.report.hasFillUps &&
+                          !await _confirm(context, 'Replace your log with demo data?')) {
+                        return;
+                      }
+                      await state.loadDemoData();
+                    },
+                  ),
+                ],
                 const Divider(indent: 72),
                 ListTile(
                   leading: Icon(Icons.delete_forever_rounded, color: theme.colorScheme.error),
@@ -308,6 +312,26 @@ class SettingsScreen extends StatelessWidget {
                       await state.clearAll();
                     }
                   },
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          const SectionLabel('Legal'),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: const Text('Privacy Policy'),
+                  subtitle: const Text('What Tankful stores, and what Google services receive'),
+                  onTap: () => _openLegalPage(context, _privacyPolicyUrl),
+                ),
+                const Divider(indent: 72),
+                ListTile(
+                  leading: const Icon(Icons.description_outlined),
+                  title: const Text('Terms of Use'),
+                  onTap: () => _openLegalPage(context, _termsOfUseUrl),
                 ),
               ],
             ),
@@ -372,6 +396,17 @@ Future<String?> _editText(BuildContext context, String title, String initial, St
       ],
     ),
   ).whenComplete(controller.dispose);
+}
+
+const _privacyPolicyUrl = 'https://github.com/punit1108/tankful/blob/main/PRIVACY.md';
+const _termsOfUseUrl = 'https://github.com/punit1108/tankful/blob/main/TERMS.md';
+
+Future<void> _openLegalPage(BuildContext context, String url) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final opened = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  if (!opened) {
+    messenger.showSnackBar(const SnackBar(content: Text("Couldn't open that page.")));
+  }
 }
 
 Future<bool> _confirm(BuildContext context, String message) async {

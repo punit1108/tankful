@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/ads/entities/ads_entities.dart';
@@ -517,12 +518,14 @@ class _EmptyDashboard extends StatelessWidget {
                 label: const Text('Restore from Google Drive'),
               ),
             ],
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () => state.loadDemoData(),
-              icon: const Icon(Icons.auto_awesome_rounded),
-              label: const Text('Explore with demo data'),
-            ),
+            if (kDebugMode) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => state.loadDemoData(),
+                icon: const Icon(Icons.auto_awesome_rounded),
+                label: const Text('Explore with demo data'),
+              ),
+            ],
             TextButton.icon(
               onPressed: () => importBackupFile(context),
               icon: const Icon(Icons.file_open_rounded),

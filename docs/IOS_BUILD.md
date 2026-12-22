@@ -50,7 +50,7 @@ Follow [`ios/WIDGET_SETUP.md`](../ios/WIDGET_SETUP.md). In short:
 
 ## 3. Check these work
 
-1. The app opens; **Explore with demo data** fills the dashboard.
+1. The app opens. In a debug build, **Explore with demo data** fills the dashboard. Release builds hide that button.
 2. **Settings → Backup & sync → Sign in with Google** shows Google's sign-in,
    then "Backed up just now". The owner's Google project is in *Testing*, so
    only accounts listed as test users can sign in. Use the owner's account, or
