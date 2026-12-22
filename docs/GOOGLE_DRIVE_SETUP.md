@@ -40,14 +40,18 @@ On the **Clients** page, click **Create client** for each of these:
 
 | Application type | Settings | You need |
 |---|---|---|
-| **Android** | Package name `com.example.tankful`. SHA-1 fingerprint below | nothing to copy |
+| **Android** | Package name `com.techknights.tankful`. SHA-1 fingerprint below | nothing to copy |
 | **Web application** | Name `Tankful Android sign-in`. No URLs needed | its **Client ID** |
-| **iOS** (only for iPhone) | Bundle ID `com.example.tankful` | its **Client ID** and **iOS URL scheme** |
+| **iOS** (only for iPhone) | Bundle ID `com.techknights.tankful` | its **Client ID** and **iOS URL scheme** |
 
-SHA-1 of the key that signs Tankful (`android/app/signing/tankful-dev.keystore`):
+Prefer the Firebase project `tankful-app-pal` (see `docs/FIREBASE_SETUP.md`):
+enable Google Auth there and download `google-services.json` /
+`GoogleService-Info.plist` instead of creating standalone OAuth clients.
+
+SHA-1 of the debug keystore currently registered on that Android app:
 
 ```
-3D:53:8F:C1:1C:D1:73:2E:A7:01:B7:2C:78:8C:BD:23:62:B4:CC:64
+AF:C0:97:53:9B:E9:66:4A:8B:75:20:D8:0A:81:09:32:1F:4E:2B:3F
 ```
 
 Android sign-in needs the **Web** client even though Tankful has no website.

@@ -1,0 +1,30 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "tankful-app-pal",
+          "appId": "1:267139862635:android:d782f04416867f5585212e",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "tankful-app-pal",
+          "appId": "1:267139862635:ios:75e068b2b5398f3885212e",
+          "uploadDebugSymbols": true,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "tankful-app-pal",
+          "configurations": {
+            "android": "1:267139862635:android:d782f04416867f5585212e",
+            "ios": "1:267139862635:ios:75e068b2b5398f3885212e"
+          }
+        }
+      }
+    }
+  }
+}

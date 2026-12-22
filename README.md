@@ -117,8 +117,8 @@ debug key, so they can't update an existing install. For the Play Store, create 
 
 ### Before publishing
 
-* Replace `com.example.tankful` (Android `applicationId`, iOS bundle IDs) and
-  `group.com.example.tankful` (see `ios/WIDGET_SETUP.md`). Export a backup
+* Replace `com.techknights.tankful` (Android `applicationId`, iOS bundle IDs) and
+  `group.com.techknights.tankful` (see `ios/WIDGET_SETUP.md`). Export a backup
   first: a new app ID is a new app, so import the backup into it.
 * Create a Play upload key (`android/key.properties`); register its SHA-1 as
   another Android OAuth client.

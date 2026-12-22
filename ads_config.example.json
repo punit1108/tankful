@@ -1,0 +1,8 @@
+{
+  "TANKFUL_ADMOB_APP_ID_ANDROID": "ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy",
+  "TANKFUL_ADMOB_APP_ID_IOS": "ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy",
+  "TANKFUL_ADMOB_REWARDED_ANDROID": "ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz",
+  "TANKFUL_ADMOB_REWARDED_IOS": "ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz",
+  "TANKFUL_ADMOB_BANNER_ANDROID": "ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz",
+  "TANKFUL_ADMOB_BANNER_IOS": "ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz"
+}

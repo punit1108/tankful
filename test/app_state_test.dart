@@ -148,6 +148,44 @@ void main() {
     });
   });
 
+  test('onNewFillUpCreated runs after a new fill-up, not an edit', () async {
+    final state = AppState(store: MemoryFuelStore(), widgetSync: RecordingWidgetSync());
+    await state.load();
+    var calls = 0;
+    state.onNewFillUpCreated = () async {
+      calls++;
+      expect(state.byId('a'), isNotNull);
+    };
+
+    await state.upsert(FillUp(id: 'a', date: DateTime(2026, 1, 1), odometerKm: 0, volumeL: 40));
+    await state.upsert(FillUp(id: 'b', date: DateTime(2026, 1, 9), odometerKm: 600, volumeL: 40));
+    expect(calls, 2);
+
+    await state.upsert(FillUp(id: 'a', date: DateTime(2026, 1, 1), odometerKm: 10, volumeL: 41));
+    expect(calls, 2);
+    expect(state.byId('a')!.volumeL, 41);
+  });
+
+  test('onNewFillUpCreated skips a tombstoned restore and runs for a new id', () async {
+    final state = AppState(store: MemoryFuelStore(), widgetSync: RecordingWidgetSync());
+    await state.load();
+    final original = FillUp(id: 'a', date: DateTime(2026, 1, 1), odometerKm: 0, volumeL: 40);
+    await state.upsert(original);
+
+    var calls = 0;
+    state.onNewFillUpCreated = () async {
+      calls++;
+    };
+
+    final removed = await state.delete('a');
+    await state.upsert(removed!);
+    expect(calls, 0);
+    expect(state.byId('a'), isNotNull);
+
+    await state.upsert(FillUp(id: 'b', date: DateTime(2026, 1, 9), odometerKm: 600, volumeL: 40));
+    expect(calls, 1);
+  });
+
   test('demo data is realistic and exercises partial fills', () {
     final fills = demoFillUps(DateTime(2026, 12, 14));
     final r = MileageCalculator.compute(fills);

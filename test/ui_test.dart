@@ -263,6 +263,8 @@ void main() {
       await tester.scrollUntilVisible(find.text('Export a backup file'), 300);
       expect(find.text('Export a spreadsheet (CSV)'), findsOneWidget);
       expect(find.text('Import a backup file'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Privacy Policy'), 300);
+      expect(find.text('Terms of Use'), findsOneWidget);
     });
 
     testWidgets('turning on Drive backup from Settings', (tester) async {

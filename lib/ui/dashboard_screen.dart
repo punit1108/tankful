@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/ads/entities/ads_entities.dart';
 import '../logic/format.dart';
 import '../logic/insights.dart';
 import '../logic/mileage.dart';
 import '../models/settings.dart';
+import '../presentation/ads/banner_ad_slot.dart';
 import '../state/app_scope.dart';
 import 'fill_up_tile.dart';
 import '../sync/backup_scope.dart';
@@ -48,6 +51,9 @@ class DashboardScreen extends StatelessWidget {
                 const VehicleChips(),
                 const SizedBox(height: 16),
                 EntryMotion(child: _HeroCard(report: report, fmt: fmt)),
+                const SizedBox(height: 14),
+                // Keep the banner in the first viewport under the cluster.
+                const BannerAdSlot(placement: AdsBannerPlacement.dashboard),
                 const SizedBox(height: 14),
                 EntryMotion(
                   delay: const Duration(milliseconds: 90),
@@ -483,6 +489,8 @@ class _EmptyDashboard extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 14),
+          const BannerAdSlot(placement: AdsBannerPlacement.dashboard),
           const SizedBox(height: 32),
           Text(insight.title, style: theme.textTheme.headlineMedium),
           const SizedBox(height: 8),
@@ -510,12 +518,14 @@ class _EmptyDashboard extends StatelessWidget {
                 label: const Text('Restore from Google Drive'),
               ),
             ],
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () => state.loadDemoData(),
-              icon: const Icon(Icons.auto_awesome_rounded),
-              label: const Text('Explore with demo data'),
-            ),
+            if (kDebugMode) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => state.loadDemoData(),
+                icon: const Icon(Icons.auto_awesome_rounded),
+                label: const Text('Explore with demo data'),
+              ),
+            ],
             TextButton.icon(
               onPressed: () => importBackupFile(context),
               icon: const Icon(Icons.file_open_rounded),
