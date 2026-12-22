@@ -162,14 +162,14 @@ The Dart app id and the manifest / plist app id are separate. A real unit id wit
 - Firebase options missing → bootstrap `configured: false`.
 - `useRealAds` is passed only when bootstrap succeeded **and** AdMob ids are present (debug samples count).
 - `AdsComposition` still checks both. If either is missing it builds the fake / static graph and does not throw.
-- Crashlytics and Analytics collection is enabled only outside debug, and only after Firebase actually starts. No fill-up, odometer, notes, or email go into event params (Task 5 adds the event wrapper).
+- Crashlytics and Analytics collection is enabled after Firebase actually starts, including debug builds. No fill-up, odometer, notes, or email go into event params (Task 5 adds the event wrapper).
 
 ## 7. Manual device QA
 
 - Settings → Backup: Google sign-in (Firebase Auth) + Drive sync + sign-out.
 - Soft-lock: rewarded gate when quota empty; banners on Dashboard/History.
 - Remote Config kill switch `ads_enabled=false`.
-- Release-only: Crashlytics test crash; Analytics events in DebugView.
+- Crashlytics test crash; Analytics events in DebugView. Debug builds collect both. For Analytics DebugView on Android, run `adb shell setprop debug.firebase.analytics.app com.techknights.tankful` before launching the app.
 - iOS `SKAdNetworkItems` and App Tracking Transparency for full AdMob fill (test ads work without them).
 
 Build with Firebase API keys + Google client ids + AdMob unit ids:

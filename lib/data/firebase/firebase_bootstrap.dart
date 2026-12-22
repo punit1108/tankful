@@ -55,12 +55,12 @@ class FirebaseBootstrap {
     }
   }
 
-  /// Analytics and Crashlytics collection is on outside debug builds.
-  /// Debug builds still install the handlers when Firebase itself started.
+  /// Analytics and Crashlytics collection is on whenever Firebase starts,
+  /// including debug builds, so DebugView and Crashlytics can be checked
+  /// before a release.
   static Future<void> _activateTelemetry() async {
-    final collect = !kDebugMode;
-    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(collect);
-    await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(collect);
+    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
+    await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
     if (_hooksInstalled) return;
     _hooksInstalled = true;
     final previousFlutterOnError = FlutterError.onError;

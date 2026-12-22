@@ -46,7 +46,7 @@
 
 - [ ] **Step 1:** Add to `pubspec.yaml`: `firebase_core`, `firebase_auth`, `firebase_remote_config`, `firebase_analytics`, `firebase_crashlytics`, `google_mobile_ads` (compatible versions). `flutter pub get`.
 - [ ] **Step 2:** Write `docs/FIREBASE_SETUP.md` with: create project, enable Google Auth, Android SHA-1, iOS URL schemes, download `google-services.json` / `GoogleService-Info.plist`, link AdMob, create rewarded+banner units, RC keys table (copy from ads spec), where to put files (and gitignore if required).
-- [ ] **Step 3:** `FirebaseBootstrap.init()` — if default Firebase options missing, return `FirebaseBootstrapResult(configured: false)`; else `Firebase.initializeApp()`, enable Crashlytics collection in non-debug (or always with debug override), Analytics.
+- [ ] **Step 3:** `FirebaseBootstrap.init()` — if default Firebase options missing, return `FirebaseBootstrapResult(configured: false)`; else `Firebase.initializeApp()`, enable Crashlytics and Analytics collection, including debug builds.
 - [ ] **Step 4:** Call bootstrap from `main` before ads composition; if not configured, keep `useRealAds: false`.
 - [ ] **Step 5:** `flutter test` still green (fakes path).
 

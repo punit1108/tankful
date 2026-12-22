@@ -63,7 +63,7 @@ lib/sync/             BackupAuth implementation switches to Auth + Google scopes
 
 ### Analytics / Crashlytics
 
-- Enable collection in release; respect future opt-out if Settings adds it (optional Phase 1: always on with privacy policy already covering analytics language — check PRIVACY.md).  
+- Enable collection whenever Firebase starts, including debug builds; respect future opt-out if Settings adds it (optional Phase 1: always on with privacy policy already covering analytics language — check PRIVACY.md).  
 - Log high-level events only: `backup_enabled`, `ad_reward_earned`, `ad_reward_failed`, `refuel_gate_shown` — **never** odometer, volumes, notes, emails in params.  
 - Crashlytics: set custom keys for ads_enabled / build mode only; no PII.  
 
