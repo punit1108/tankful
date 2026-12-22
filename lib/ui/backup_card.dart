@@ -79,6 +79,11 @@ class BackupCard extends StatelessWidget {
                     : const Icon(Icons.login_rounded),
                 label: const Text('Sign in with Google'),
               ),
+              const SizedBox(height: 4),
+              TextButton(
+                onPressed: backup.isBusy ? null : () => _deleteAccount(context, backup),
+                child: const Text('Delete account'),
+              ),
             ],
           ),
         ),
@@ -177,6 +182,11 @@ class BackupCard extends StatelessWidget {
                   icon: const Icon(Icons.cloud_off_rounded),
                   label: const Text('Turn off'),
                 ),
+                TextButton.icon(
+                  onPressed: backup.isBusy ? null : () => _deleteAccount(context, backup),
+                  icon: const Icon(Icons.person_off_outlined),
+                  label: const Text('Delete account'),
+                ),
               ],
             ),
           ],
@@ -201,6 +211,41 @@ class BackupCard extends StatelessWidget {
       ),
     );
     if (ok == true) await backup.disconnect();
+  }
+
+  static Future<void> _deleteAccount(BuildContext context, BackupService backup) async {
+    final signedIn = backup.enabled;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete your Tankful account?'),
+        content: Text(
+          signedIn
+              ? 'This deletes the Google sign-in Tankful uses for backup and removes the backup '
+                  'in your Google Drive. The fill-up log on this phone stays. This cannot be undone.'
+              : 'Sign in with the Google account you used for backup. Tankful then deletes that '
+                  'account and the backup in your Google Drive. The fill-up log on this phone stays. '
+                  'This cannot be undone.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete account'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final deleted = await backup.deleteAccount();
+    if (deleted) {
+      messenger.showSnackBar(const SnackBar(
+        content: Text('Your Tankful account and Drive backup were deleted.'),
+      ));
+    } else if (backup.message != null) {
+      messenger.showSnackBar(SnackBar(content: Text(backup.message!)));
+    }
   }
 }
 

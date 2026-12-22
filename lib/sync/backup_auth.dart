@@ -31,6 +31,12 @@ abstract interface class BackupAuth {
 
   /// Signs out and revokes Tankful's access to Drive. Data in Drive stays.
   Future<void> signOut();
+
+  /// Deletes the Tankful sign-in, then revokes Drive access.
+  ///
+  /// The caller deletes the Drive backup first, while access is still valid.
+  /// Throws [BackupAuthException] if the account cannot be deleted.
+  Future<void> deleteAccount();
 }
 
 class BackupAuthException implements Exception {
@@ -187,4 +193,7 @@ class GoogleBackupAuth implements BackupAuth {
       _email = null;
     }
   }
+
+  @override
+  Future<void> deleteAccount() => signOut();
 }

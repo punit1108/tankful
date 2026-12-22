@@ -25,6 +25,9 @@ abstract interface class BackupRemote {
   Future<void> writeCopy(String day, String json);
   Future<String> readCopy(BackupCopy copy);
   Future<void> deleteCopy(BackupCopy copy);
+
+  /// Deletes the current backup and every dated copy.
+  Future<void> deleteAll();
 }
 
 /// Thrown when the remote rejects our credentials (HTTP 401).
@@ -140,6 +143,26 @@ class DriveBackupRemote implements BackupRemote {
 
   @override
   Future<void> deleteCopy(BackupCopy copy) => _call((api) => api.files.delete(copy.id));
+
+  @override
+  Future<void> deleteAll() => _call((api) async {
+        String? pageToken;
+        do {
+          final list = await api.files.list(
+            spaces: _space,
+            $fields: 'nextPageToken,files(id,name)',
+            pageSize: 100,
+            pageToken: pageToken,
+          );
+          for (final file in list.files ?? const <drive.File>[]) {
+            final name = file.name ?? '';
+            final ours = name == currentName ||
+                RegExp(r'^tankful-backup-\d{4}-\d{2}-\d{2}\.json$').hasMatch(name);
+            if (ours && file.id != null) await api.files.delete(file.id!);
+          }
+          pageToken = list.nextPageToken;
+        } while (pageToken != null);
+      });
 }
 
 /// Adds the Google authorization headers to every request.

@@ -244,6 +244,49 @@ void main() {
     expect(phone.backup.status, BackupStatus.unavailable);
   });
 
+  test('deleting the account removes the Drive backup and keeps the phone log', () async {
+    final drive = FakeRemote();
+    final phone = await Phone(drive).start();
+    await phone.log('a', 0, 40);
+    await phone.backup.connect();
+    expect(drive.current, isNotNull);
+    expect(drive.copies, isNotEmpty);
+
+    expect(await phone.backup.deleteAccount(), isTrue);
+    expect(phone.auth.accountDeleted, isTrue);
+    expect(phone.backup.status, BackupStatus.off);
+    expect(phone.backup.email, isNull);
+    expect(drive.current, isNull);
+    expect(drive.copies, isEmpty);
+    expect(phone.state.allFillUps, hasLength(1));
+  });
+
+  test('deleting the account while backup is off signs in, then removes the Drive copy', () async {
+    final drive = FakeRemote();
+    final phone = await Phone(drive).start();
+    await phone.log('a', 0, 40);
+    await phone.backup.connect();
+    await phone.backup.disconnect();
+    expect(drive.current, isNotNull);
+
+    expect(await phone.backup.deleteAccount(), isTrue);
+    expect(phone.auth.accountDeleted, isTrue);
+    expect(drive.current, isNull);
+    expect(phone.backup.status, BackupStatus.off);
+  });
+
+  test('a failed Drive delete leaves the account in place', () async {
+    final drive = FakeRemote();
+    final phone = await Phone(drive).start();
+    await phone.backup.connect();
+    drive.offline = true;
+
+    expect(await phone.backup.deleteAccount(), isFalse);
+    expect(phone.auth.accountDeleted, isFalse);
+    expect(phone.backup.enabled, isTrue);
+    expect(drive.current, isNotNull);
+  });
+
   test('turning backup off revokes access and keeps the Drive copy', () async {
     final drive = FakeRemote();
     final phone = await Phone(drive).start();
@@ -313,6 +356,33 @@ void main() {
       expect(requests.last.method, 'PATCH', reason: 'updates the existing file');
 
       expect(await remote.readCurrent(), '{"format":"tankful-backup"}');
+    });
+
+    test('deleteAll removes the current backup and dated copies', () async {
+      final deleted = <String>[];
+      final mock = MockClient((req) async {
+        if (req.method == 'GET' && req.url.path == '/drive/v3/files') {
+          return http.Response(
+            jsonEncode({
+              'files': [
+                {'id': 'current', 'name': 'tankful-backup.json'},
+                {'id': 'copy', 'name': 'tankful-backup-2026-12-01.json'},
+                {'id': 'other', 'name': 'notes.txt'},
+              ],
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }
+        if (req.method == 'DELETE') {
+          deleted.add(req.url.path.split('/').last);
+          return http.Response('', 204);
+        }
+        return http.Response('unexpected ${req.method} ${req.url.path}', 500);
+      });
+      final remote = DriveBackupRemote(() async => {'Authorization': 'Bearer t'}, httpClient: mock);
+      await remote.deleteAll();
+      expect(deleted, ['current', 'copy']);
     });
 
     test('a 401 from Google becomes BackupUnauthorized', () async {

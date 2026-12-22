@@ -279,11 +279,36 @@ void main() {
       expect(backup.status, BackupStatus.upToDate);
       expect(find.text('Backed up just now'), findsOneWidget);
       expect(find.text('Google Drive · driver@example.com'), findsOneWidget);
+      expect(find.text('Delete account'), findsOneWidget);
       expect(Snapshot.decode(drive.current!).fillUps, hasLength(2));
 
       // Demo data is locked while backup is on.
       await tester.scrollUntilVisible(find.text('Load demo data'), 300);
       expect(find.textContaining('Turn off Drive backup first'), findsOneWidget);
+    });
+
+    testWidgets('deleting the account from Settings removes the Drive backup', (tester) async {
+      await _phone(tester);
+      final drive = FakeRemote();
+      final (state, backup) = await setup(fills: _twoTanks(), drive: drive);
+      await tester.pumpWidget(TankfulApp(state: state, backup: backup, initialTab: 2));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Sign in with Google'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Delete account'));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete your Tankful account?'), findsOneWidget);
+      await tester.tap(find.text('Delete account').last);
+      await tester.pumpAndSettle();
+
+      expect(backup.status, BackupStatus.off);
+      expect(drive.current, isNull);
+      expect(state.allFillUps, hasLength(2));
+      expect(find.text('Sign in with Google'), findsOneWidget);
     });
 
     testWidgets('fresh install: one tap restores from Google Drive', (tester) async {

@@ -46,8 +46,8 @@ personalization in your device settings.
 Optional Google Drive backup uses your Google account and is also subject to
 Google's [Terms of Service](https://policies.google.com/terms) and
 [Privacy Policy](https://policies.google.com/privacy). Tankful is not made,
-endorsed, or supported by Google. You can turn backup off and remove Tankful's
-access at any time.
+endorsed, or supported by Google. You can turn backup off, delete the Tankful account, and remove Tankful's
+access at any time. Account deletion is described in the Privacy Policy.
 
 ## 5. Acceptable use
 

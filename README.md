@@ -73,6 +73,8 @@ covered by [`test/mileage_test.dart`](test/mileage_test.dart).
   point. Tankful asks only for Drive's `drive.appdata` permission, its own
   hidden folder, which Google rates non-sensitive (no audit). It needs a
   one-time Google Cloud setup: [`docs/GOOGLE_DRIVE_SETUP.md`](docs/GOOGLE_DRIVE_SETUP.md).
+  **Settings → Backup & sync → Delete account** deletes that sign-in and the
+  Drive backup. The log on the phone stays.
 * **Export / Import:** a backup file (lossless JSON) or a CSV spreadsheet via
   the share menu; importing merges, so nothing already in the app is lost.
 

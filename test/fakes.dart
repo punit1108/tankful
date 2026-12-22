@@ -11,6 +11,7 @@ class FakeAuth implements BackupAuth {
   bool cancel = false;
   int discarded = 0;
   bool signedOut = false;
+  bool accountDeleted = false;
   String? _email;
 
   @override
@@ -39,6 +40,12 @@ class FakeAuth implements BackupAuth {
   Future<void> signOut() async {
     signedOut = true;
     _email = null;
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    accountDeleted = true;
+    await signOut();
   }
 }
 
@@ -89,5 +96,12 @@ class FakeRemote implements BackupRemote {
 
   @override
   Future<void> deleteCopy(BackupCopy copy) async => copies.remove(copy.id);
+
+  @override
+  Future<void> deleteAll() async {
+    _check();
+    current = null;
+    copies.clear();
+  }
 }
 

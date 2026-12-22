@@ -144,11 +144,38 @@ including the Limited Use requirements.
   hidden app data**.
 * **Turn off backup:** **Settings → Backup & sync → Turn off**. Tankful stops
   syncing and gives up its Drive access. A backup already in Drive stays until
-  you delete it.
+  you delete it. Turning backup off does not delete the Tankful account.
 * **Remove Tankful's Google access:** <https://myaccount.google.com/permissions>.
 * **Google services:** analytics, crash, and ad data held by Google are kept
   and deleted under Google's own retention rules. Tankful does not keep a
   separate copy of that Google data.
+
+## Delete your Tankful account
+
+Tankful, published by DroidGPT, lets you sign in with Google to turn on Drive
+backup. That sign-in creates a Tankful account: the Google account email and
+a Firebase Authentication user id.
+
+**In the app:** open **Settings → Backup & sync → Delete account**. If backup
+is off, Tankful asks you to sign in first. Deleting the account:
+
+* deletes the Firebase Authentication user for that sign-in;
+* deletes the Tankful backup and restore points in that Google Drive;
+* signs Tankful out and removes its Drive access.
+
+The fill-up log already on the phone stays. Clear it separately if you want
+it gone: **Settings → Data → Clear all fill-ups**.
+
+**Without the app:** request deletion by
+[opening an issue](https://github.com/punit1108/tankful/issues) or by using
+the support email on the Tankful listing in Google Play. Include the Google
+account email you used for backup, and say that you want the Tankful account
+deleted. DroidGPT will delete the Firebase Authentication user for that
+email. Also delete the Drive backup with the Google Drive steps above. Only
+your Google account can reach that hidden folder after the app is removed.
+
+Analytics, crash, and ad data held by Google follow Google's retention rules.
+Tankful does not keep a separate copy of that data.
 
 ## Children
 

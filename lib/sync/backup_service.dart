@@ -68,6 +68,7 @@ class BackupService extends ChangeNotifier {
   Timer? _pending;
   Future<void>? _running;
   bool _again = false;
+  bool _deleting = false;
   AppLifecycleListener? _lifecycle;
 
   BackupStatus get status => _status;
@@ -141,15 +142,92 @@ class BackupService extends ChangeNotifier {
     _set(BackupStatus.off);
   }
 
+  /// Deletes the Tankful account and the Drive backup.
+  ///
+  /// The fill-up log on this phone stays. If backup is off, this signs in
+  /// first so the Drive copy can be removed. Returns true when the account
+  /// and the Drive backup are gone.
+  Future<bool> deleteAccount() async {
+    if (!auth.isAvailable || _deleting) return false;
+    _deleting = true;
+    final wasEnabled = _enabled;
+    final previous = _status;
+    _pending?.cancel();
+    _set(BackupStatus.signingIn);
+    try {
+      final running = _running;
+      if (running != null) await running;
+      if (auth.email == null) _email = await auth.signIn();
+      await remote.deleteAll();
+      await auth.deleteAccount();
+      _enabled = false;
+      _email = null;
+      _lastSyncAt = null;
+      _lastCopyDay = null;
+      await _persist();
+      _set(BackupStatus.off);
+      return true;
+    } on BackupAuthException catch (e) {
+      if (!wasEnabled) {
+        await auth.signOut();
+        _email = null;
+        _set(BackupStatus.off, e.canceled ? null : e.message);
+      } else {
+        _set(previous == BackupStatus.signingIn ? BackupStatus.needsSignIn : previous,
+            e.canceled ? null : e.message);
+      }
+      return false;
+    } on BackupUnauthorized {
+      _set(
+        wasEnabled ? BackupStatus.needsSignIn : BackupStatus.off,
+        'Sign in again to delete your account and the Drive backup.',
+      );
+      return false;
+    } on http.ClientException {
+      _restoreAfterFailedDelete(wasEnabled, previous, offline: true);
+      return false;
+    } on TimeoutException {
+      _restoreAfterFailedDelete(wasEnabled, previous, offline: true);
+      return false;
+    } catch (e) {
+      _restoreAfterFailedDelete(wasEnabled, previous, message: 'Could not delete the account: $e');
+      return false;
+    } finally {
+      _deleting = false;
+    }
+  }
+
+  void _restoreAfterFailedDelete(
+    bool wasEnabled,
+    BackupStatus previous, {
+    bool offline = false,
+    String? message,
+  }) {
+    if (!wasEnabled) {
+      unawaited(auth.signOut());
+      _email = null;
+      _set(
+        BackupStatus.off,
+        offline ? 'Connect to the internet to delete your account and the Drive backup.' : message,
+      );
+      return;
+    }
+    if (offline) {
+      _set(BackupStatus.offline);
+      return;
+    }
+    _set(previous == BackupStatus.signingIn ? BackupStatus.error : previous, message);
+  }
+
   void _onLocalChange() {
-    if (!_enabled || _status == BackupStatus.needsSignIn) return;
+    if (_deleting || !_enabled || _status == BackupStatus.needsSignIn) return;
     _pending?.cancel();
     _pending = Timer(debounce, sync);
   }
 
   /// Syncs now. Calls made while a sync runs are folded into one more pass.
   Future<void> sync() {
-    if (!_enabled) return Future.value();
+    if (_deleting || !_enabled) return Future.value();
     _pending?.cancel();
     final running = _running;
     if (running != null) {

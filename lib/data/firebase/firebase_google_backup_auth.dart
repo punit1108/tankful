@@ -207,4 +207,47 @@ class FirebaseGoogleBackupAuth implements BackupAuth {
       _email = null;
     }
   }
+
+  @override
+  Future<void> deleteAccount() async {
+    try {
+      var user = _auth.currentUser;
+      if (user == null) {
+        await signIn();
+        user = _auth.currentUser;
+      }
+      if (user == null) {
+        throw const BackupAuthException('Sign in again to delete your account.');
+      }
+      await _deleteFirebaseUser(user);
+    } on BackupAuthException {
+      rethrow;
+    } on FirebaseAuthException catch (e) {
+      throw BackupAuthException('Could not delete the account (${e.code}).');
+    }
+    await signOut();
+  }
+
+  Future<void> _deleteFirebaseUser(User user) async {
+    try {
+      await user.delete();
+    } on FirebaseAuthException catch (e) {
+      if (e.code != 'requires-recent-login') rethrow;
+      await _reauthenticate(user);
+      await user.delete();
+    }
+  }
+
+  Future<void> _reauthenticate(User user) async {
+    await _ensureInitialised();
+    final account = _account ?? await _googleSignIn.authenticate(scopeHint: scopes);
+    final idToken = account.authentication.idToken;
+    if (idToken == null || idToken.isEmpty) {
+      throw const BackupAuthException(
+        'Google sign-in did not return an ID token for Firebase Auth.',
+      );
+    }
+    await user.reauthenticateWithCredential(GoogleAuthProvider.credential(idToken: idToken));
+    _account = account;
+  }
 }
