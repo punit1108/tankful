@@ -151,7 +151,9 @@ flutter build appbundle --release -PTANKFUL_ADMOB_APP_ID=ca-app-pub-xxxxxxxxxxxx
 
 The manifest entry is `com.google.android.gms.ads.APPLICATION_ID` → `${adMobAppId}`.
 
-iOS — `ios/Runner/Info.plist` key `GADApplicationIdentifier` is the iOS sample app id. Replace that string with the real iOS app id for release. It must match `TANKFUL_ADMOB_APP_ID_IOS`.
+iOS — `ios/Runner/Info.plist` key `GADApplicationIdentifier` is the real iOS AdMob app id. It must match `TANKFUL_ADMOB_APP_ID_IOS`.
+
+`SKAdNetworkItems` in the same plist lists Google and the partner buyer IDs from https://developers.google.com/admob/ios/3p-skadnetworks. iOS uses those IDs to attribute ad-driven installs when the advertising identifier is unavailable. Refresh the list when Google updates that page. Test ads can still show without these entries.
 
 The Dart app id and the manifest / plist app id are separate. A real unit id with the sample app id still in the manifest will not fill.
 
@@ -170,7 +172,7 @@ The Dart app id and the manifest / plist app id are separate. A real unit id wit
 - Soft-lock: rewarded gate when quota empty; banners on Dashboard/History.
 - Remote Config kill switch `ads_enabled=false`.
 - Crashlytics test crash; Analytics events in DebugView. Debug builds collect both. For Analytics DebugView on Android, run `adb shell setprop debug.firebase.analytics.app com.techknights.tankful` before launching the app.
-- iOS `SKAdNetworkItems` and App Tracking Transparency for full AdMob fill (test ads work without them).
+- iOS App Tracking Transparency for personalized ads (test ads work without it). `SKAdNetworkItems` is already in `ios/Runner/Info.plist`.
 
 Build with Firebase API keys + Google client ids + AdMob unit ids:
 

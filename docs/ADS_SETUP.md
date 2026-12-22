@@ -27,7 +27,7 @@ Unit ids are `--dart-define` values (`TANKFUL_ADMOB_APP_ID_ANDROID`, `TANKFUL_AD
 The native app id is separate from the Dart defines, because the Mobile Ads SDK reads it before Dart runs:
 
 - Android: `android/app/src/main/AndroidManifest.xml` — `com.google.android.gms.ads.APPLICATION_ID` via the Gradle placeholder `adMobAppId`. Default is Google's sample app id so an unconfigured build can launch. Override with `-PTANKFUL_ADMOB_APP_ID=…` for a real app.
-- iOS: `ios/Runner/Info.plist` — `GADApplicationIdentifier` (sample id until you replace it).
+- iOS: `ios/Runner/Info.plist` — `GADApplicationIdentifier` and `SKAdNetworkItems`.
 
 ## Swap Static → Firebase and Fake → AdMob
 
