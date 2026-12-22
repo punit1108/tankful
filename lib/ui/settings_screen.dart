@@ -339,7 +339,7 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 28),
           Center(
             child: Text(
-              'Tankful 1.1.2 · Space Grotesk & Inter fonts under the SIL Open Font License',
+              'Tankful 1.0.0 · Space Grotesk & Inter fonts under the SIL Open Font License',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
